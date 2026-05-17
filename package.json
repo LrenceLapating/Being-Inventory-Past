@@ -1,0 +1,88 @@
+{
+  "name": "being-suites-inventory",
+  "version": "1.0.0",
+  "description": "Being Suites Inventory Management System",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "electron": "electron .",
+    "electron-dev": "electron . --dev",
+    "build": "electron-builder build --win --publish never",
+    "build-portable": "electron-builder build --win portable --publish never",
+    "dist": "electron-builder",
+    "generate-hash": "node scripts/generate-password-hash.js",
+    "test-db": "node scripts/test-connection.js"
+  },
+  "keywords": [
+    "inventory",
+    "stock",
+    "management"
+  ],
+  "author": "Being Suites",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.beingsuites.inventory",
+    "productName": "Being Suites Inventory",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!.git",
+      "!.kiro",
+      "!*.md",
+      "!*.txt"
+    ],
+    "asarUnpack": [
+      "node_modules/**/*",
+      "server.js",
+      "backend/**/*",
+      "frontend/**/*",
+      ".env"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "frontend/assets/being logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Being Suites Inventory"
+    },
+    "portable": {
+      "artifactName": "Being-Suites-Inventory-Portable.exe"
+    }
+  }
+}

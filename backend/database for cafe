@@ -1,0 +1,34 @@
+create table public.cafe_balances (
+  id uuid not null default extensions.uuid_generate_v4 (),
+  cafe_item_id uuid null,
+  current_balance numeric(10, 2) null default 0,
+  updated_at timestamp without time zone null default CURRENT_TIMESTAMP,
+  constraint cafe_balances_pkey primary key (id),
+  constraint cafe_balances_cafe_item_id_key unique (cafe_item_id),
+  constraint cafe_balances_cafe_item_id_fkey foreign KEY (cafe_item_id) references cafe_items (id) on delete CASCADE
+) TABLESPACE pg_default;
+
+create index IF not exists idx_cafe_balances_item on public.cafe_balances using btree (cafe_item_id) TABLESPACE pg_default;
+
+
+
+create table public.cafe_items (
+  id uuid not null default extensions.uuid_generate_v4 (),
+  item_name character varying(255) not null,
+  unit character varying(50) not null,
+  category character varying(100) null,
+  reorder_level integer null default 10,
+  status character varying(20) null default 'Active'::character varying,
+  source_item_id uuid null,
+  created_at timestamp without time zone null default CURRENT_TIMESTAMP,
+  updated_at timestamp without time zone null default CURRENT_TIMESTAMP,
+  constraint cafe_items_pkey primary key (id),
+  constraint cafe_items_source_item_id_fkey foreign KEY (source_item_id) references items (id)
+) TABLESPACE pg_default;
+
+create index IF not exists idx_cafe_items_status on public.cafe_items using btree (status) TABLESPACE pg_default;
+
+create index IF not exists idx_cafe_items_category on public.cafe_items using btree (category) TABLESPACE pg_default;
+
+
+
